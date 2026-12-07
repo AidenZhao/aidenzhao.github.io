@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Yuming Zhao (Aiden) · Ph.D. Candidate at City University of Hong Kong</title>
+  <meta name="description" content="Yuming Zhao (Aiden) is a Ph.D. candidate in computer graphics at City University of Hong Kong and a Research Scientist Intern at Meshy AI, working on geometry processing, 3D vision and generative AI.">
+  <meta name="author" content="Yuming Zhao">
+  <link rel="canonical" href="https://aidenzhao.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yuming Zhao (Aiden)">
+  <meta property="og:description" content="Ph.D. candidate in computer graphics at City University of Hong Kong. Geometry processing, 3D vision and generative AI.">
+  <meta property="og:url" content="https://aidenzhao.github.io/">
+  <meta property="og:image" content="https://aidenzhao.github.io/assets/img/papers/seamflow-1280.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fafafa">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Apply a saved theme before the first paint. Light is the default. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@700&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yuming Zhao",
+    "alternateName": "Aiden Zhao",
+    "url": "https://aidenzhao.github.io/",
+    "image": "https://aidenzhao.github.io/assets/img/avatar.jpg",
+    "jobTitle": "Ph.D. Candidate",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "City University of Hong Kong" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Beijing Normal University" },
+    "sameAs": [
+      "https://scholar.google.com/citations?user=wy_xTuwAAAAJ",
+      "https://github.com/AidenZhao",
+      "https://orcid.org/0009-0008-0508-8327",
+      "https://www.researchgate.net/profile/Yuming-Zhao-4"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Icon sprite: every icon on the page is drawn from here with <use href="#i-name">. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></symbol>
+  <symbol id="i-rg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor" stroke="none"/><text x="12" y="16.4" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="var(--bg)" stroke="none">RG</text></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-5.6-7-11.4a7 7 0 0 1 14 0c0 5.8-7 11.4-7 11.4z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.3 5.3 8 4.6 4.5 4.6v12.8c3.5 0 5.8.7 7.5 2 1.7-1.3 4-2 7.5-2V4.6c-3.5 0-5.8.7-7.5 2zM12 6.6v12.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1a2 2 0 0 0 1.2 1.2l5.1 1.9-5.1 1.9a2 2 0 0 0-1.2 1.2L12 19.9l-1.9-5.1a2 2 0 0 0-1.2-1.2l-5.1-1.9 5.1-1.9a2 2 0 0 0 1.2-1.2z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <!-- ================= Sidebar: photo, name, links ================= -->
+  <aside class="sidebar" aria-label="Profile">
+    <div class="sidebar-inner">
+      <div class="avatar">
+        <img src="assets/img/avatar.jpg" width="560" height="560" alt="Yuming's profile picture: a grey and white cat resting its head on the rim of a round glass bowl">
+      </div>
+
+      <div class="profile">
+        <p class="name">Yuming Zhao</p>
+        <p class="role">Ph.D. Candidate at CityUHK</p>
+        <p class="role">Research Scientist Intern at Meshy&nbsp;AI</p>
+        <p class="tagline">Poem by Psychopath.</p>
+
+        <ul class="social">
+          <li><a href="https://github.com/AidenZhao" title="GitHub" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+          <li><a href="https://scholar.google.com/citations?user=wy_xTuwAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg class="icon"><use href="#i-scholar"/></svg></a></li>
+          <li><a href="https://orcid.org/0009-0008-0508-8327" title="ORCID" aria-label="ORCID"><svg class="icon"><use href="#i-orcid"/></svg></a></li>
+          <li><a href="https://www.researchgate.net/profile/Yuming-Zhao-4" title="ResearchGate" aria-label="ResearchGate"><svg class="icon"><use href="#i-rg"/></svg></a></li>
+        </ul>
+      </div>
+
+      <hr>
+
+      <ul class="contact">
+        <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:yumzhao2-c@my.cityu.edu.hk">yumzhao2-c@my.cityu.edu.hk</a></li>
+        <li><svg class="icon"><use href="#i-pin"/></svg><span>Hong Kong</span></li>
+        <!-- To show a CV link, put the PDF at assets/cv.pdf and uncomment the next line.
+        <li><svg class="icon"><use href="#i-file"/></svg><span><a href="assets/cv.pdf">CV</a> (as of late 2026)</span></li>
+        -->
+      </ul>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="content" id="main">
+
+    <!-- ================= About ================= -->
+    <section class="section about" id="about">
+      <h1>Yuming Zhao <span class="aka">/ Aiden</span></h1>
+      <p>
+        I am a Ph.D. candidate in computer graphics, with research interests in geometry processing and 3D&nbsp;vision.
+        I am with the Department of Computer Science at City University of Hong Kong, where I am very fortunate to be
+        advised by Prof.&nbsp;Junhui Hou. I am also a <strong>Research Scientist Intern</strong> at <strong>Meshy&nbsp;AI</strong>.
+        Before that, I received my master's degree from the School of Artificial Intelligence at Beijing Normal University,
+        where I was very fortunate to be advised by Prof.&nbsp;Zhongke Wu.
+      </p>
+      <p>My research spans computer graphics and artificial intelligence. Most recently, I am interested in:</p>
+      <ul class="chips">
+        <li>Agentic World Generation</li>
+        <li>Generative AI</li>
+        <li>Spatial Computing</li>
+        <li>World Models</li>
+      </ul>
+      <p class="callout">
+        <svg class="icon"><use href="#i-sparkle"/></svg>
+        <span><strong>I am actively looking for collaborators.</strong> If you find my research interesting, feel free to
+        <a href="mailto:yumzhao2-c@my.cityu.edu.hk">reach out by email</a>!</span>
+      </p>
+    </section>
+
+    <!-- ================= Experience =================
+         One <li class="job"> per position, newest first. Each one takes a full row.
+         Logo: a square image in assets/img/logos/ (150px or more looks sharp).
+         No logo yet? Use initials instead:  <span class="job-logo job-logo--text" aria-hidden="true">AB</span> -->
+    <section class="section" id="experience">
+      <h2 class="section-title">Experience</h2>
+      <ul class="jobs">
+        <li class="job">
+          <a class="job-logo" href="https://www.meshy.ai/" tabindex="-1" aria-hidden="true"><img src="assets/img/logos/meshy.png" width="72" height="72" alt=""></a>
+          <div class="job-body">
+            <p class="job-name"><a href="https://www.meshy.ai/">Meshy AI</a></p>
+            <p class="job-role"><span class="job-title">Research Scientist Intern</span><span class="job-team">Poly Mesh Foundation Model Team</span></p>
+          </div>
+          <p class="job-meta"><span><i class="dot dot--now"></i>2025.11 – now</span></p>
+        </li>
+        <!-- Hidden for now. To show it again, move this <li> out of the comment.
+        <li class="job">
+          <span class="job-logo job-logo--text" aria-hidden="true">DX</span>
+          <div class="job-body">
+            <p class="job-name"><a href="https://www.duxiaoman.com/">Du Xiaoman Financial</a></p>
+            <p class="job-role"><span class="job-title">Cloud Database Engineer</span></p>
+          </div>
+          <p class="job-meta"><span><i class="dot"></i>2022.10 – 2022.12</span><span><svg class="icon"><use href="#i-pin"/></svg>Beijing, China</span></p>
+        </li>
+        -->
+      </ul>
+    </section>
+
+    <!-- ================= News =================
+         One <li> per item, newest first: a <time> and a sentence. -->
+    <section class="section" id="news">
+      <h2 class="section-title">News</h2>
+      <ul class="news">
+        <!-- Hidden until the QuadLoom preprint is online. Then set the month and move this line out of the comment.
+        <li><time datetime="2026-12">2026.12</time><p><a href="https://aidenzhao.github.io/quadloom-page/">QuadLoom</a> is now on arXiv, with code released!</p></li>
+        -->
+        <li><time datetime="2026-12">2026.12</time><p>Gave an oral talk at SIGGRAPH Asia 2026!</p></li>
+        <li><time datetime="2026-08">2026.08</time><p><a href="https://meshy-dev.github.io/seamflow/">SeamFlow</a> is accepted to SIGGRAPH Asia 2026!</p></li>
+        <li><time datetime="2026-05">2026.05</time><p><a href="https://arxiv.org/abs/2606.02268">PRISM</a> is accepted to ICML 2026!</p></li>
+        <li><time datetime="2025-11">2025.11</time><p>Joined <a href="https://www.meshy.ai/">Meshy AI</a> as a Research Scientist Intern!</p></li>
+        <li><time datetime="2025-11">2025.11</time><p><a href="https://arxiv.org/abs/2504.19210">FlexPara</a> is accepted to TPAMI 2025!</p></li>
+        <li><time datetime="2024-08">2024.08</time><p><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15239">Disk B-spline on S<sup>2</sup></a> is accepted to Pacific Graphics 2024! Congrats to Chunhao!</p></li>
+        <li><time datetime="2024-04">2024.04</time><p>Gave an oral talk at Eurographics 2024!</p></li>
+        <li><time datetime="2024-02">2024.02</time><p><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15021">GLS-PIA</a> is accepted to Eurographics 2024!</p></li>
+        <li><time datetime="2023-05">2023.05</time><p>Gave an <a href="https://www.youtube.com/watch?v=m8rggUd7cAQ&amp;t=11s">oral talk</a> at ACM I3D 2023!</p></li>
+        <li><time datetime="2023-02">2023.02</time><p><a href="https://dl.acm.org/doi/abs/10.1145/3585504">G<sup>2</sup> Blending Ball B-Spline</a> is accepted to I3D 2023!</p></li>
+      </ul>
+    </section>
+
+    <!-- ================= Publications =================
+         One <article class="paper"> per paper, newest first. To add one, copy a whole block and edit it.
+         Thumbnail: a JPG about 1280px wide in assets/img/papers/. A single src="" is enough; srcset is optional.
+         Line-art figures on a white background look best with class="paper-media paper-media--figure".
+         Venue line: a solid badge (short name and year), then the full venue name.
+           A preprint gets the outlined badge:  <span class="venue-badge venue-badge--preprint">arXiv 2026</span>
+           An award goes after the venue name:  <span class="paper-award">Best Paper Award</span>
+         Links: one <a class="pill pill--..."> each. Colours: pill--arxiv, pill--project, pill--code, pill--paper, pill--video.
+         Company tags: <a class="org-tag"> around a pill image from assets/img/tags/ (drawn 26px tall). -->
+    <section class="section" id="publications">
+      <h2 class="section-title">Publications</h2>
+
+      <article class="paper" id="quadloom">
+        <a class="paper-media" href="https://aidenzhao.github.io/quadloom-page/" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/quadloom-640.jpg"
+               srcset="assets/img/papers/quadloom-640.jpg 640w, assets/img/papers/quadloom-1200.jpg 1200w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="336" loading="lazy" decoding="async" alt="QuadLoom: eight meshes retopologized into quads, shown as wireframes">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://aidenzhao.github.io/quadloom-page/">QuadLoom: Agentic Edge-Flow Planning and Construction for Quad Mesh Retopology</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Junhui Hou</p>
+          <p class="paper-venue"><span class="venue-badge venue-badge--preprint">arXiv 2026</span><span class="venue-name">Preprint, coming soon</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>QuadLoom is a training-free agent for quad mesh retopology. It sketches the edge flow with an image model, plans the modeling operations, and builds the mesh region by region in Blender with artist-style tools, while an independent critic and deterministic checks verify every round. Available as a skill for Claude Code and Codex.</p>
+          <ul class="paper-links">
+            <!-- Once the preprint is online: put its identifier in the link below, move the line out of this comment,
+                 and shorten the venue line above to "Preprint".
+            <li><a class="pill pill--arxiv" href="https://arxiv.org/abs/XXXX.XXXXX"><svg class="icon"><use href="#i-file"/></svg>arXiv</a></li>
+            -->
+            <li><a class="pill pill--project" href="https://aidenzhao.github.io/quadloom-page/"><svg class="icon"><use href="#i-globe"/></svg>Project Page</a></li>
+            <li><a class="pill pill--code" href="https://github.com/AidenZhao/QuadLoom"><svg class="icon"><use href="#i-github"/></svg>Code</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="seamflow">
+        <a class="paper-media" href="https://meshy-dev.github.io/seamflow/" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/seamflow-640.jpg"
+               srcset="assets/img/papers/seamflow-640.jpg 640w, assets/img/papers/seamflow-1280.jpg 1280w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="360" loading="lazy" decoding="async" alt="SeamFlow teaser">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://meshy-dev.github.io/seamflow/">SeamFlow: Structure-Aware Flow Matching on Edge Probabilities for Artist-Like UV Unwrapping</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Zangyueyang Xian, Qijian Zhang, Rendong Liang, Jia Qin, Ying He, Junhui Hou</p>
+          <p class="paper-venue"><span class="venue-badge">SIGGRAPH Asia 2026</span><span class="venue-name">ACM SIGGRAPH Asia Conference Papers</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>SeamFlow recasts discrete mesh cutting as continuous flow matching over per-edge seam probabilities. Coupling local topology tokens with global shape priors, it generates artist-like, semantically coherent UV seams with remarkably low parameterization distortion.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--arxiv" href="https://arxiv.org/abs/2609.04751"><svg class="icon"><use href="#i-file"/></svg>arXiv</a></li>
+            <li><a class="pill pill--project" href="https://meshy-dev.github.io/seamflow/"><svg class="icon"><use href="#i-globe"/></svg>Project Page</a></li>
+            <li><a class="pill pill--code" href="https://github.com/meshy-dev/seamflow/tree/main/code"><svg class="icon"><use href="#i-github"/></svg>Code</a></li>
+            <li><a class="org-tag" href="https://www.meshy.ai/" title="Meshy AI"><img src="assets/img/tags/meshy.png" width="88" height="26" alt="Meshy AI"></a></li>
+            <li><a class="org-tag" href="https://bambulab.com/" title="Bambu Lab"><img src="assets/img/tags/bambulab.png" width="77" height="26" alt="Bambu Lab"></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="prism">
+        <a class="paper-media paper-media--figure" href="https://arxiv.org/abs/2606.02268" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/prism-640.jpg"
+               srcset="assets/img/papers/prism-640.jpg 640w, assets/img/papers/prism-1280.jpg 1280w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="365" loading="lazy" decoding="async" alt="PRISM overview figure">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://arxiv.org/abs/2606.02268">From Extrinsic to Intrinsic: Geodesic-Guided Representation Learning for 3D Geometric Data</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Junhui Hou, Qijian Zhang, Jia Qin, Ying He</p>
+          <p class="paper-venue"><span class="venue-badge">ICML 2026</span><span class="venue-name">International Conference on Machine Learning</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>PRISM is a pre-training paradigm for 3D geometric data that learns isometric embeddings by recovering the intrinsic surface geodesic metric. The learned features predict geodesic distances accurately and efficiently, and transfer to shape recognition, surface parameterization and non-rigid correspondence.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--arxiv" href="https://arxiv.org/abs/2606.02268"><svg class="icon"><use href="#i-file"/></svg>arXiv</a></li>
+            <li><a class="pill pill--code" href="https://github.com/AidenZhao/PRISM"><svg class="icon"><use href="#i-github"/></svg>Code</a></li>
+            <li><a class="org-tag" href="https://www.meshy.ai/" title="Meshy AI"><img src="assets/img/tags/meshy.png" width="88" height="26" alt="Meshy AI"></a></li>
+            <li><a class="org-tag" href="https://bambulab.com/" title="Bambu Lab"><img src="assets/img/tags/bambulab.png" width="77" height="26" alt="Bambu Lab"></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="flexpara">
+        <a class="paper-media" href="https://arxiv.org/abs/2504.19210" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/flexpara-640.jpg"
+               srcset="assets/img/papers/flexpara-640.jpg 640w, assets/img/papers/flexpara-1280.jpg 1280w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="333" loading="lazy" decoding="async" alt="FlexPara teaser: multi-chart and global neural surface parameterization">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://arxiv.org/abs/2504.19210">FlexPara: Flexible Neural Surface Parameterization</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Qijian Zhang, Junhui Hou, Jiazhi Xia, Wenping Wang, Ying He</p>
+          <p class="paper-venue"><span class="venue-badge">TPAMI 2025</span><span class="venue-name">IEEE Trans. on Pattern Analysis and Machine Intelligence</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>FlexPara is an unsupervised neural optimization framework for both global and multi-chart surface parameterization. Geometrically interpretable sub-networks for cutting, deforming, unwrapping and wrapping form a bi-directional cycle mapping, so no manually specified cutting seams are needed.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--arxiv" href="https://arxiv.org/abs/2504.19210"><svg class="icon"><use href="#i-file"/></svg>arXiv</a></li>
+            <li><a class="pill pill--code" href="https://github.com/AidenZhao/FlexPara"><svg class="icon"><use href="#i-github"/></svg>Code</a></li>
+            <li><a class="pill pill--paper" href="https://doi.org/10.1109/TPAMI.2025.3628727"><svg class="icon"><use href="#i-book"/></svg>IEEE Xplore</a></li>
+            <li><a class="org-tag" href="https://www.tencent.com/" title="Tencent"><img src="assets/img/tags/tencent.png" width="73" height="26" alt="Tencent"></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="dbsc">
+        <a class="paper-media paper-media--figure" href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15239" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/dbsc-640.jpg"
+               srcset="assets/img/papers/dbsc-640.jpg 640w, assets/img/papers/dbsc-1280.jpg 1280w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="291" loading="lazy" decoding="async" alt="Disk B-spline curves on the 2-sphere: construction and application examples">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15239">Disk B-spline on S<sup>2</sup>: A Skeleton-based Region Representation on 2-Sphere</a></h3>
+          <p class="paper-authors">Chunhao Zheng, <span class="me">Yuming Zhao</span>, Zhongke Wu, Xingce Wang</p>
+          <p class="paper-venue"><span class="venue-badge">Pacific Graphics 2024</span><span class="venue-name">Computer Graphics Forum</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>We define disk B-spline curves on the 2-sphere, a skeleton-based way to represent 2D regions on a non-Euclidean surface, together with algorithms for evaluating boundary and interior points, approximation and deformation.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--paper" href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15239"><svg class="icon"><use href="#i-book"/></svg>Wiley</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="gls-pia">
+        <a class="paper-media paper-media--figure" href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15021" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/gls-pia-640.jpg"
+               srcset="assets/img/papers/gls-pia-640.jpg 640w, assets/img/papers/gls-pia-1280.jpg 1280w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="208" loading="lazy" decoding="async" alt="GLS-PIA pipeline and curve fitting examples on spheres">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15021">GLS-PIA: n-Dimensional Spherical B-Spline Curve Fitting based on Geodesic Least Square with Adaptive Knot Placement</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Zhongke Wu, Xingce Wang</p>
+          <p class="paper-venue"><span class="venue-badge">Eurographics 2024</span><span class="venue-name">Computer Graphics Forum</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>GLS-PIA fits B-spline curves to point sets on n-dimensional spheres by directly optimizing a geodesic least-squares loss with progressive iterative approximation. Adaptive knot placement puts more control points where the data has more detail.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--paper" href="https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.15021"><svg class="icon"><use href="#i-book"/></svg>Wiley</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="paper" id="blending">
+        <a class="paper-media paper-media--figure" href="https://dl.acm.org/doi/abs/10.1145/3585504" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papers/blending-640.jpg"
+               srcset="assets/img/papers/blending-640.jpg 640w, assets/img/papers/blending-718.jpg 718w"
+               sizes="(max-width: 700px) calc(100vw - 40px), 305px"
+               width="640" height="453" loading="lazy" decoding="async" alt="Ball B-spline curves before and after G2 blending">
+        </a>
+        <div class="paper-body">
+          <h3 class="paper-title"><a href="https://dl.acm.org/doi/abs/10.1145/3585504">G<sup>2</sup> Blending Ball B-Spline Curve by B-Spline</a></h3>
+          <p class="paper-authors"><span class="me">Yuming Zhao</span>, Zhongke Wu, Xingce Wang, Xinyue Liu</p>
+          <p class="paper-venue"><span class="venue-badge">I3D 2023</span><span class="venue-name">Proc. ACM on Computer Graphics and Interactive Techniques</span></p>
+          <p class="paper-tldr"><span class="tldr-tag">TLDR</span>A method for blending two ball B-spline curves, a key tool for modeling tubular objects. The blend is itself a ball B-spline curve, keeps the skeleton and radius consistent, and is solved by a two-step optimization fast enough for real-time use.</p>
+          <ul class="paper-links">
+            <li><a class="pill pill--paper" href="https://dl.acm.org/doi/abs/10.1145/3585504"><svg class="icon"><use href="#i-book"/></svg>ACM DL</a></li>
+            <li><a class="pill pill--video" href="https://www.youtube.com/watch?v=m8rggUd7cAQ&amp;t=11s"><svg class="icon"><use href="#i-play"/></svg>Talk</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= Education ================= -->
+    <section class="section" id="education">
+      <h2 class="section-title">Education</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-cap"/></svg>
+            <a class="card-title" href="https://www.cityu.edu.hk/">City University of Hong Kong</a>
+            <span class="tag">Ph.D.</span>
+          </div>
+          <p class="card-desc">Ph.D. candidate in Computer Science, Department of Computer Science. Advised by Prof.&nbsp;Junhui Hou.</p>
+          <p class="card-meta"><span><i class="dot dot--now"></i>2024.9 – now</span><span><svg class="icon"><use href="#i-pin"/></svg>Hong Kong</span></p>
+        </li>
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-cap"/></svg>
+            <a class="card-title" href="https://english.bnu.edu.cn/">Beijing Normal University</a>
+            <span class="tag">M.S.</span>
+          </div>
+          <p class="card-desc">M.S. in Computer Applied Technology, School of Artificial Intelligence. Advised by Prof.&nbsp;Zhongke Wu.</p>
+          <p class="card-meta"><span><i class="dot"></i>2021.9 – 2024.6</span><span><svg class="icon"><use href="#i-pin"/></svg>Beijing, China</span></p>
+        </li>
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-cap"/></svg>
+            <a class="card-title" href="https://english.bnu.edu.cn/">Beijing Normal University</a>
+            <span class="tag">B.Sc.</span>
+          </div>
+          <p class="card-desc">B.Sc. in Computer Science and Technology, School of Artificial Intelligence.</p>
+          <p class="card-meta"><span><i class="dot"></i>2017.9 – 2021.6</span><span><svg class="icon"><use href="#i-pin"/></svg>Beijing, China</span></p>
+        </li>
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-cap"/></svg>
+            <a class="card-title" href="https://www.cardiff.ac.uk/">Cardiff University</a>
+            <span class="tag">Summer School</span>
+          </div>
+          <p class="card-desc">Summer School in Big Data and High-Performance Computing.</p>
+          <p class="card-meta"><span><i class="dot"></i>2019.7 – 2019.8</span><span><svg class="icon"><use href="#i-pin"/></svg>Cardiff, UK</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Talks ================= -->
+    <section class="section" id="talks">
+      <h2 class="section-title">Talks</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-mic"/></svg>
+            <span class="card-title card-title--plain">SIGGRAPH Asia 2026</span>
+            <span class="tag">Oral</span>
+          </div>
+          <p class="card-desc">Oral presentation at SIGGRAPH Asia 2026.</p>
+          <p class="card-meta"><span><i class="dot"></i>2026.12</span></p>
+        </li>
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-mic"/></svg>
+            <span class="card-title card-title--plain">Eurographics 2024</span>
+            <span class="tag">Oral</span>
+          </div>
+          <p class="card-desc">Oral presentation at Eurographics 2024.</p>
+          <p class="card-meta"><span><i class="dot"></i>2024.4</span></p>
+        </li>
+        <li class="card">
+          <div class="card-head">
+            <svg class="icon card-icon"><use href="#i-mic"/></svg>
+            <a class="card-title" href="https://www.youtube.com/watch?v=m8rggUd7cAQ&amp;t=11s">ACM I3D 2023</a>
+            <span class="tag">Oral</span>
+          </div>
+          <p class="card-desc">Oral presentation at the ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games 2023.</p>
+          <p class="card-meta"><span><i class="dot"></i>2023.5</span><span><svg class="icon"><use href="#i-play"/></svg><a href="https://www.youtube.com/watch?v=m8rggUd7cAQ&amp;t=11s">Watch the recording</a></span></p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 Yuming Zhao · Last updated December 2026</p>
+      <p>Layout inspired by <a href="https://mattdeitke.com/">Matt Deitke</a>'s homepage.</p>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

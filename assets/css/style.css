@@ -1,0 +1,1159 @@
+/* ==========================================================================
+   Yuming Zhao · personal homepage
+   Layout: sticky profile column on the left, content on the right.
+   Colours live in the two token blocks below (light, then dark).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --font-head: "Lato", "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #47515c;
+  --heading: #47515c;
+  --strong: #2c343d;
+  --author: #434343;
+  --muted: #717a86;
+  --icon: #737c88;
+
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --rule: #e8ecf2;
+
+  --link: #265ed4;
+  --link-hover: #1a47a8;
+  --amber: #874d00;
+  --orange: #d46b08;
+  --red: #b3261e;
+  --teal: #0b7a75;
+  --green: #1f9d55;
+
+  --tag-ring: 0 0 3px #d9d9d9;
+  --shadow-avatar: 0 0 38px rgba(0, 0, 0, 0.2);
+  --shadow-thumb: 0 1px 2px rgba(17, 24, 39, 0.08), 0 0 0 1px rgba(17, 24, 39, 0.04);
+  --shadow-lift: 0 10px 28px rgba(31, 41, 55, 0.14);
+
+  --badge-bg: #265ed4;
+  --badge-ink: #ffffff;
+  --logo-bg: transparent;
+  --logo-size: 100%;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1217;
+  --surface: #171c23;
+  --text: #c2c9d3;
+  --heading: #e9edf2;
+  --strong: #eef1f5;
+  --author: #aab2bd;
+  --muted: #8c96a4;
+  --icon: #98a2b0;
+
+  --border: #262d37;
+  --border-strong: #3a424e;
+  --rule: #232a33;
+
+  --link: #86b0ff;
+  --link-hover: #b5cfff;
+  --amber: #f0bd72;
+  --orange: #f3a65a;
+  --red: #ff8f85;
+  --teal: #5fd4c8;
+  --green: #3ecf82;
+
+  --tag-ring: 0 0 0 1px #3a424e;
+  --shadow-avatar: 0 0 44px rgba(0, 0, 0, 0.55);
+  --shadow-thumb: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+  --badge-bg: #2f66d8;
+  --badge-ink: #f6f9ff;
+  --logo-bg: #f3f4f6;
+  --logo-size: 78%;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--strong);
+}
+
+sup {
+  font-size: 0.62em;
+  line-height: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(38, 94, 212, 0.2);
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  font-size: 14px;
+  font-weight: 500;
+  transition: top 0.15s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Page grid ---------- */
+
+.page {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 32px 0;
+}
+
+.sidebar-inner {
+  position: sticky;
+  top: 64px;
+}
+
+.content {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+/* ---------- Sidebar ---------- */
+
+.avatar {
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--shadow-avatar);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile {
+  margin-top: 15px;
+}
+
+.name {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.role {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.social {
+  display: flex;
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: inline-flex;
+  color: var(--icon);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.social a:hover {
+  color: var(--strong);
+  transform: translateY(-2px);
+}
+
+.social .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.sidebar hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 2px solid var(--rule);
+}
+
+.contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.contact .icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+.contact a {
+  overflow-wrap: anywhere;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 12.5px/1 var(--font-body);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--strong);
+  border-color: var(--muted);
+}
+
+.theme-toggle .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin: 0 0 50px;
+}
+
+.section-title {
+  margin: 0 0 17px;
+  font: 700 30px/1.3 var(--font-head);
+  color: var(--heading);
+}
+
+/* ---------- About ---------- */
+
+.about h1 {
+  margin: 0 0 13px;
+  font: 700 40px/1.2 var(--font-head);
+  color: var(--heading);
+}
+
+.about .aka {
+  color: var(--muted);
+}
+
+.about p {
+  margin: 0 0 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+/* The call for collaborators: red, so that it stands out from the text around it. */
+.about .callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 15px;
+  border: 1.5px solid color-mix(in srgb, var(--red) 36%, var(--surface));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--red) 8%, var(--surface));
+  color: var(--red);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+}
+
+.callout .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--red);
+}
+
+.callout strong {
+  color: inherit;
+}
+
+.callout a,
+.callout a:hover {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.callout a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Experience ---------- */
+
+.jobs {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One position per row, with no frame: logo, then name and role, and the dates at the end of the name line. */
+.job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.job-logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--logo-bg);
+}
+
+.job-logo img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.job:hover .job-logo img {
+  transform: scale(1.08);
+}
+
+/* Initials stand in until there is a logo file. */
+.job-logo--text {
+  background: var(--rule);
+  color: var(--muted);
+  font: 700 17px/1 var(--font-head);
+  letter-spacing: 0.03em;
+}
+
+.job-body {
+  min-width: 0;
+}
+
+.job-name {
+  margin: 0;
+  font: 700 20px/26px var(--font-head);
+  color: var(--heading);
+}
+
+.job-name a {
+  color: inherit;
+}
+
+.job-name a:hover {
+  color: var(--link);
+}
+
+/* Job title and team sit side by side with a dot between them. Each dot is drawn in the gap to the
+   left of its item, so the dot of whichever item starts a line falls outside the box and is clipped. */
+.job-role {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.job-role span {
+  position: relative;
+}
+
+.job-role span::before {
+  content: "·";
+  position: absolute;
+  left: -11px;
+  color: var(--muted);
+}
+
+.job-title {
+  font-weight: 500;
+}
+
+.job-team {
+  color: var(--muted);
+}
+
+/* The first line of the dates lines up with the name, a second one (a place) with the role. */
+.job-meta {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.job-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.job-meta span:first-child {
+  line-height: 26px;
+}
+
+.job-meta .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- News ---------- */
+
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 4px 0;
+}
+
+.news time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.news p {
+  margin: 0;
+}
+
+.news a {
+  font-weight: 500;
+}
+
+/* ---------- Publications ---------- */
+
+.paper {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  column-gap: 30px;
+  align-items: start;
+  margin: 0 0 72px;
+}
+
+.paper:last-child {
+  margin-bottom: 0;
+}
+
+.paper-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: var(--shadow-thumb);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.paper-media:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.paper-media img {
+  width: 100%;
+}
+
+/* Line-art figures on a white background get a little breathing room. */
+.paper-media--figure {
+  padding: 8px;
+}
+
+.paper-title {
+  margin: 0 0 5px;
+  font: 700 24px/33px var(--font-head);
+  color: var(--heading);
+}
+
+.paper-title a {
+  color: inherit;
+}
+
+.paper-title a:hover {
+  color: var(--link);
+}
+
+.paper-authors {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--author);
+}
+
+.paper-authors .me {
+  font-weight: 600;
+  color: var(--link);
+}
+
+.paper-venue {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.venue-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 12.5px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* Outlined: for a preprint that is not published at a venue yet. */
+.venue-badge--preprint {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--muted);
+}
+
+.venue-name {
+  font-style: italic;
+}
+
+.paper-award {
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.paper-award::before {
+  content: "·";
+  margin: 0 7px 0 4px;
+  color: var(--text);
+}
+
+.paper-tldr {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  line-height: 19.5px;
+}
+
+.tldr-tag {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: var(--tag-ring);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-links li {
+  display: flex;
+}
+
+/* Link pills: --c is the text colour, --t the colour the background and border are tinted with. */
+.pill {
+  --c: var(--muted);
+  --t: var(--c);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid;
+  border-color: color-mix(in srgb, var(--t) 26%, var(--surface));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--t) 11%, var(--surface));
+  color: var(--c);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.pill:hover {
+  border-color: color-mix(in srgb, var(--t) 48%, var(--surface));
+  background: color-mix(in srgb, var(--t) 19%, var(--surface));
+  color: var(--c);
+  transform: translateY(-1px);
+}
+
+.pill .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.pill--arxiv {
+  --c: var(--red);
+}
+
+.pill--project {
+  --c: var(--link);
+}
+
+.pill--code {
+  --c: var(--strong);
+}
+
+.pill--paper {
+  --c: var(--teal);
+}
+
+.pill--video {
+  --c: var(--amber);
+  --t: var(--orange);
+}
+
+/* Company tags are ready-made pill images, drawn as tall as a link pill. */
+.org-tag {
+  display: inline-flex;
+  border-radius: 6px;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.org-tag img {
+  width: auto;
+  height: 26px;
+}
+
+.org-tag:hover {
+  filter: saturate(1.25) brightness(0.97);
+  transform: translateY(-1px);
+}
+
+/* The tag images are light pills; take the glare off them on a dark page. */
+:root[data-theme="dark"] .org-tag img {
+  opacity: 0.88;
+}
+
+/* ---------- Cards (education, talks) ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 12px 14px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  stroke-width: 1.6;
+}
+
+.card-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-title--plain {
+  color: var(--strong);
+}
+
+.tag {
+  flex: none;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.card-desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-meta .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.dot--now {
+  background: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 64px;
+  padding: 22px 0 48px;
+  border-top: 2px solid var(--rule);
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Scroll reveal (classes are added by main.js) ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1180px) {
+  .page {
+    column-gap: 44px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .page {
+    grid-template-columns: 232px minmax(0, 1fr);
+    column-gap: 36px;
+    padding-inline: 24px;
+  }
+
+  .avatar {
+    width: 232px;
+  }
+
+  .contact {
+    font-size: 13px;
+  }
+
+  .paper {
+    column-gap: 24px;
+  }
+
+  .paper-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+/* Laptops with little vertical room: keep the whole profile column on screen. */
+@media (min-width: 861px) and (max-height: 720px) {
+  .avatar {
+    width: 196px;
+  }
+
+  .sidebar hr {
+    margin: 18px 0;
+  }
+
+  .theme-toggle {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 861px) and (max-height: 560px) {
+  .sidebar-inner {
+    position: static;
+  }
+}
+
+/* Tablets and phones: the profile column becomes a header. */
+@media (max-width: 860px) {
+  .page {
+    display: block;
+    padding: 28px 20px 0;
+  }
+
+  .sidebar-inner {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 104px;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .profile {
+    margin-top: 0;
+    padding-right: 40px;
+  }
+
+  .sidebar hr {
+    grid-column: 1 / -1;
+    margin: 20px 0 12px;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  .contact li {
+    margin-top: 0;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 8px;
+  }
+
+  .theme-toggle [data-theme-label] {
+    display: none;
+  }
+
+  .content {
+    padding-top: 26px;
+  }
+
+  /* The name is already shown next to the photo. */
+  .about h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    margin-bottom: 42px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .chips li {
+    padding: 4px 12px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .news li {
+    grid-template-columns: 66px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    margin-bottom: 52px;
+  }
+
+  .paper-title {
+    font-size: 20px;
+    line-height: 27px;
+  }
+
+  /* Phones: the dates drop below the name and role. */
+  .job {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 14px;
+  }
+
+  .job-logo {
+    width: 44px;
+    height: 44px;
+    margin-top: 3px;
+  }
+
+  .job-name {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .job-meta {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin-top: 3px;
+    font-size: 13px;
+  }
+
+  .job-meta span:first-child {
+    line-height: 21px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar-inner {
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .avatar {
+    width: 84px;
+  }
+
+  .name {
+    font-size: 21px;
+    line-height: 28px;
+  }
+
+  .role {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .theme-toggle,
+  .skip-link {
+    display: none !important;
+  }
+
+  .sidebar-inner {
+    position: static;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
