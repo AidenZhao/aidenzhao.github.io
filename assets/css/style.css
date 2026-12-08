@@ -12,33 +12,34 @@
   --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
 
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --text: #47515c;
-  --heading: #47515c;
-  --strong: #2c343d;
-  --author: #434343;
-  --muted: #717a86;
-  --icon: #737c88;
+  /* Warm paper with dark ink. Body text is 13.6:1 on the page, secondary text 5.8:1. */
+  --bg: #f7f2e8;
+  --surface: #fffdf8;
+  --text: #2a2520;
+  --heading: #17130f;
+  --strong: #17130f;
+  --author: #3a332b;
+  --muted: #675d50;
+  --icon: #675d50;
 
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --rule: #e8ecf2;
+  --border: #e6ddcc;
+  --border-strong: #d3c7b1;
+  --rule: #e4dbc9;
 
-  --link: #265ed4;
-  --link-hover: #1a47a8;
-  --amber: #874d00;
+  --link: #1c4fc0;
+  --link-hover: #163c92;
+  --amber: #7d4700;
   --orange: #d46b08;
-  --red: #b3261e;
-  --teal: #0b7a75;
+  --red: #a8231b;
+  --teal: #0a625d;
   --green: #1f9d55;
 
-  --tag-ring: 0 0 3px #d9d9d9;
+  --tag-ring: 0 0 3px #cfc3ad;
   --shadow-avatar: 0 0 38px rgba(0, 0, 0, 0.2);
   --shadow-thumb: 0 1px 2px rgba(17, 24, 39, 0.08), 0 0 0 1px rgba(17, 24, 39, 0.04);
   --shadow-lift: 0 10px 28px rgba(31, 41, 55, 0.14);
 
-  --badge-bg: #265ed4;
+  --badge-bg: #1c4fc0;
   --badge-ink: #ffffff;
   --logo-bg: transparent;
   --logo-size: 100%;
@@ -135,7 +136,7 @@ sup {
 }
 
 ::selection {
-  background: rgba(38, 94, 212, 0.2);
+  background: rgba(28, 79, 192, 0.2);
 }
 
 .sprite {

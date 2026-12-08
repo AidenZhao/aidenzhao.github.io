@@ -13,7 +13,7 @@
   function applyTheme(theme) {
     var other = theme === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0f1217' : '#fafafa');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0f1217' : '#f7f2e8');
     if (!toggle) return;
     toggle.setAttribute('aria-label', 'Switch to ' + other + ' theme');
     var label = toggle.querySelector('[data-theme-label]');
